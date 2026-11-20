@@ -36,8 +36,8 @@ export const PASS = {
   pointsPerWin: 10,
   pointsPerNewStar: 10,
   seasonDays: 42,
-  /** lundi 2 novembre 2026, 00:00 UTC : début de la saison 1 */
-  epoch: Date.UTC(2026, 10, 2) / 1000,
+  /** lundi 30 novembre 2026, 00:00 UTC : début de la saison 1, calé sur la sortie (DECISIONS #74) */
+  epoch: Date.UTC(2026, 10, 30) / 1000,
   price: '4,99 €',
   productPrefix: 'ombrelune.pass.season',
   name: 'La Lune de papier',

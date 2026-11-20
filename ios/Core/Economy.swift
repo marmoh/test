@@ -139,8 +139,9 @@ public enum SeasonPass {
     public static let pointsPerWin = 10
     public static let pointsPerNewStar = 10
     public static let seasonDays = 42
-    /// Lundi 2 novembre 2026, 00:00 UTC : début de la saison 1.
-    public static let epoch: TimeInterval = 1_793_577_600
+    /// Lundi 30 novembre 2026, 00:00 UTC : début de la saison 1, calé sur la sortie (DECISIONS #74).
+    /// Avant cette date, on est déjà en saison 1.
+    public static let epoch: TimeInterval = 1_795_996_800
     public static let name = "La Lune de papier"
     public static let productPrefix = "ombrelune.pass.season"
 

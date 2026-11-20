@@ -8,7 +8,7 @@ enum ProductID: String, CaseIterable, Codable, Sendable {
     case gemsChest = "ombrelune.gems.chest"
     case starterPack = "ombrelune.starter"
     case seasonPass1 = "ombrelune.pass.season1"
-    /// Saison 2 : du 14 décembre 2026 au 25 janvier 2027 (saisons de 6 semaines depuis le 2 novembre 2026).
+    /// Saison 2 : du 11 janvier au 22 février 2027 (saisons de 6 semaines depuis le 30 novembre 2026).
     case seasonPass2 = "ombrelune.pass.season2"
     case dragonMonthly = "ombrelune.dragon.monthly"
     case dragonYearly = "ombrelune.dragon.yearly"

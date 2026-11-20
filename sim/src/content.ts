@@ -220,7 +220,7 @@ export interface PowerDef {
 }
 
 /**
- * 24 pouvoirs (DECISIONS #28) : la famille Fil remplace les tirs « à la Archero » (tir arrière, tirs latéraux,
+ * 24 pouvoirs (DECISIONS #28) : la famille Fil remplace des tirs classiques du genre (tir arrière, tirs latéraux,
  * rebond mural) ; Déflagration, Aimant à soins et Pas éclair sont retirés. 12 communs, 8 rares, 4 épiques.
  */
 export const POWERS: PowerDef[] = [

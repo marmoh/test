@@ -39,8 +39,8 @@ REVIEW_NOTES = {
   "ombrelune.gems.pouch" => "Gemmes créditées une seule fois par transaction ; elles servent à continuer un niveau, recharger les vies et acheter des bonus.",
   "ombrelune.gems.chest" => "Gemmes créditées une seule fois par transaction ; elles servent à continuer un niveau, recharger les vies et acheter des bonus.",
   "ombrelune.starter" => "Achat unique : 300 gemmes, le héros Moine du vent et 5 bonus. Restauré par « Restaurer les achats ».",
-  "ombrelune.pass.season1" => "Piste premium du pass de la saison 1 (2 novembre au 14 décembre 2026). Les récompenses se débloquent en jouant ; aucune n'est aléatoire.",
-  "ombrelune.pass.season2" => "Piste premium du pass de la saison 2 (14 décembre 2026 au 25 janvier 2027). Les récompenses se débloquent en jouant ; aucune n'est aléatoire.",
+  "ombrelune.pass.season1" => "Piste premium du pass de la saison 1 (30 novembre 2026 au 11 janvier 2027 ; avant le 30 novembre, la saison 1 est déjà ouverte). Les récompenses se débloquent en jouant ; aucune n'est aléatoire.",
+  "ombrelune.pass.season2" => "Piste premium du pass de la saison 2 (11 janvier au 22 février 2027). Les récompenses se débloquent en jouant ; aucune n'est aléatoire.",
   "dragon" => "Ordre du Dragon : vies illimitées, 60 gemmes par semaine à réclamer sur la carte, apparence Parure du Dragon, +25 % d'or. Essai gratuit de 3 jours. Proposé dans la boutique, après une panne de vies et après une défaite ; jamais pendant un niveau."
 }.freeze
 
@@ -595,7 +595,16 @@ platform :ios do
         relationships: { appStoreVersion: rel("appStoreVersions", version["id"]) } }) if apply
     end
 
-    # 11. Build
+    # 11. Notes de vérification des achats intégrés (à jour avec REVIEW_NOTES, par ex. dates des saisons du pass)
+    asc_all("/v1/apps/#{app_id}/inAppPurchasesV2?limit=200").each do |p|
+      pid = p.dig("attributes", "productId")
+      note = REVIEW_NOTES[pid]
+      next if note.nil? || p.dig("attributes", "reviewNote") == note
+      say.("note de vérification de #{pid}")
+      asc(:patch, "/v2/inAppPurchases/#{p['id']}", data: { type: "inAppPurchases", id: p["id"], attributes: { reviewNote: note } }) if apply
+    end
+
+    # 12. Build
     if (number = options[:build])
       build = asc(:get, "/v1/builds?filter[app]=#{app_id}&filter[version]=#{number}&filter[preReleaseVersion.version]=#{LISTING_VERSION}&limit=1")["data"].first
       UI.user_error!("Build #{LISTING_VERSION} (#{number}) introuvable") unless build

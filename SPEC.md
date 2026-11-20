@@ -8,7 +8,7 @@ les bots (§9) font foi et l'agent les ajuste en notant chaque changement dans `
 ---
 
 ## 1. Concept
-- **Combat façon Archero** : vue de dessus, arène fermée. Le héros tire **automatiquement** dès qu'il est immobile.
+- **Combat en arène** : vue de dessus, arène fermée. Le héros tire **automatiquement** dès qu'il est immobile.
   Toute la tension : bouger pour esquiver, s'arrêter pour tirer.
 - **Progression façon Candy Crush** : une carte saga de **300 niveaux** au lancement, en **15 chapitres de 20 niveaux**,
   répartis dans **5 royaumes** (3 chapitres chacun). Étoiles, niveaux difficiles, boss, vies.

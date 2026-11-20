@@ -5,7 +5,7 @@ How to play: on the title screen, tap the button under the title to raise the cu
 In-app purchases (Shop tab at the bottom of the map, prices from the App Store):
 - Gems, consumables: Handful (100 gems), Pouch (550), Chest (1,200). Credited once per transaction. Gems refill lives, continue a level once, and buy bonuses in the Shop.
 - Starter Offer, non-consumable, once: 300 gems, the Wind Monk hero and 5 bonuses.
-- Season Pass 1 and Season Pass 2, non-consumables (Pass tab): unlock the premium track of that season's pass. Season 1 runs from November 2 to December 14, 2026; Season 2 starts on December 14, 2026, and its product is included now so that it is approved in time.
+- Season Pass 1 and Season Pass 2, non-consumables (Pass tab): unlock the premium track of that season's pass. Season 1 is open from launch until January 11, 2027 (it officially starts on November 30, 2026); Season 2 runs from January 11 to February 22, 2027, and its product is included now so that it is approved in time.
 - Order of the Dragon, auto-renewable subscription (one group, monthly or yearly, 3-day free trial for new subscribers): unlimited lives, 60 gems per week to claim on the map, +25% gold and the Dragon Regalia cosmetic. It is offered in the Shop, in Settings (Manage subscription) and when the player runs out of lives; never during a level. The subscription screen shows each plan's price, period and free trial, Apple's renewal terms, and links to the Terms of Use (Apple's standard EULA) and the Privacy Policy.
 - Restore purchases: in Settings, at the bottom of the Shop, and on the subscription screen.
 

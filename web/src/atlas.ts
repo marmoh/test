@@ -145,8 +145,9 @@ function vfxFrames(scale: number): Record<string, string> {
 
 /**
  * Icône de l'app iOS (carrée, opaque ; iOS arrondit les coins) : écran de papier éclairé par derrière, lune découpée,
- * forêt d'encre de l'écran titre, l'Éclaireuse (seule marionnette teintée) au bout de sa baguette, rideaux et
- * lambrequin. Rendue par `tools/app-icon.swift` dans `AppIcon.appiconset/AppIcon-1024.png`.
+ * forêt d'encre, et la mécanique du jeu : une boucle de fil refermée, la créature d'ombre découpée qui tombe dans le
+ * trou, les Ciseaux de lune qui viennent de couper ; rideaux et lambrequin. Pas d'arc ni d'archère (DECISIONS #75).
+ * Rendue par `tools/app-icon.swift` dans `AppIcon.appiconset/AppIcon-1024.png`.
  */
 function appIcon(px: number): string {
   const S = 1024;
@@ -156,14 +157,17 @@ function appIcon(px: number): string {
   const ctx = c.getContext('2d')!;
   ctx.scale(px / S, px / S);
   // papier éclairé par derrière
-  const g = ctx.createRadialGradient(500, 420, 40, 512, 470, 760);
-  g.addColorStop(0, th.light);
-  g.addColorStop(0.55, th.paper);
-  g.addColorStop(1, th.edge);
-  ctx.fillStyle = g;
+  const paper = () => {
+    const g = ctx.createRadialGradient(500, 420, 40, 512, 470, 760);
+    g.addColorStop(0, th.light);
+    g.addColorStop(0.55, th.paper);
+    g.addColorStop(1, th.edge);
+    return g;
+  };
+  ctx.fillStyle = paper();
   ctx.fillRect(0, 0, S, S);
-  // lune découpée (croissant : disque de lumière mangé par l'encre)
-  const mx = 650, my = 300, r = 150;
+  // lune découpée (croissant : disque de lumière mangé par l'encre), en haut à gauche
+  const mx = 262, my = 238, r = 104;
   ctx.save();
   ctx.beginPath();
   ctx.arc(mx, my, r, 0, Math.PI * 2);
@@ -171,13 +175,13 @@ function appIcon(px: number): string {
   ctx.fill();
   ctx.clip();
   ctx.beginPath();
-  ctx.arc(mx + 74, my - 48, r * 0.9, 0, Math.PI * 2);
+  ctx.arc(mx - 52, my - 34, r * 0.9, 0, Math.PI * 2);
   ctx.fillStyle = INK;
   ctx.fill();
   ctx.restore();
   ctx.beginPath();
   ctx.arc(mx, my, r, 0, Math.PI * 2);
-  ctx.lineWidth = 16;
+  ctx.lineWidth = 12;
   ctx.strokeStyle = INK;
   ctx.stroke();
   // forêt d'encre (tracé de l'écran titre, 400 × 160 → 1024 × 330)
@@ -193,18 +197,105 @@ function appIcon(px: number): string {
   };
   forest([[0, 110], [20, 80], [34, 104], [52, 60], [72, 104], [90, 86], [112, 112], [140, 70], [166, 112], [190, 92], [214, 116], [246, 64], [276, 112], [300, 90], [326, 114], [352, 72], [380, 108], [400, 92]], th.far);
   forest([[0, 132], [30, 104], [48, 126], [70, 96], [96, 130], [128, 120], [160, 134], [200, 124], [240, 136], [272, 118], [300, 132], [330, 108], [360, 130], [400, 116]], INK);
-  // baguette, puis la marionnette
-  const hx = 470, hy = 640, k = 7.4;
-  ctx.beginPath();
-  ctx.moveTo(hx + 4, hy + 2 * k);
-  ctx.lineTo(hx + 4 + Math.tan((8 * Math.PI) / 180) * (S - hy), S + 10);
-  ctx.lineWidth = 10;
+  // boucle refermée : contour irrégulier, comme découpé aux ciseaux
+  const cx = 488, cy = 560;
+  const radii = [1, 0.93, 1.05, 0.96, 1.04, 0.91, 1, 1.07, 0.94, 1.03, 0.97, 1.05];
+  const loop = (k = 1) => {
+    const pts = radii.map((f, i) => {
+      const a = (i / radii.length) * Math.PI * 2;
+      return [cx + Math.cos(a) * 250 * f * k, cy + Math.sin(a) * 182 * f * k];
+    });
+    ctx.beginPath();
+    const mid = (i: number) => {
+      const [x0, y0] = pts[i % pts.length], [x1, y1] = pts[(i + 1) % pts.length];
+      return [(x0 + x1) / 2, (y0 + y1) / 2];
+    };
+    ctx.moveTo(...(mid(0) as [number, number]));
+    for (let i = 1; i <= pts.length; i++) {
+      const [px2, py2] = pts[i % pts.length];
+      const [qx, qy] = mid(i);
+      ctx.quadraticCurveTo(px2, py2, qx, qy);
+    }
+    ctx.closePath();
+  };
+  // le trou d'encre laissé par la découpe
+  loop();
+  ctx.fillStyle = INK;
+  ctx.fill();
+  // la pièce découpée, avec sa créature d'ombre, glisse et tombe
+  ctx.save();
+  ctx.translate(cx + 22, cy + 40);
+  ctx.rotate(0.1);
+  ctx.scale(0.93, 0.93);
+  ctx.translate(-cx, -cy);
+  loop();
+  ctx.fillStyle = paper();
+  ctx.fill();
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = th.edge;
+  ctx.stroke();
+  loop();
+  ctx.clip();
+  ctx.translate(cx - 6, cy + 30);
+  ctx.scale(7.2, 7.2);
+  PAINTERS.bat(ctx, { t: 0.3, facing: 0, state: 'idle', windup: 0, flash: 0, elite: false, seed: 0 });
+  ctx.restore();
+  // le fil, en pointillés, sur le bord de la boucle
+  loop(1.07);
+  ctx.setLineDash([34, 20]);
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 13;
   ctx.strokeStyle = INK;
   ctx.stroke();
+  ctx.setLineDash([]);
+  // Ciseaux de lune : deux lames en croissant, pivot doré, anneaux d'encre ; pointes vers la boucle
   ctx.save();
-  ctx.translate(hx, hy);
-  ctx.scale(k, k);
-  PAINTERS.scout(ctx, { t: 0.4, facing: -0.25, state: 'idle', windup: 0, flash: 0, elite: false, seed: 0, aiming: true });
+  ctx.translate(770, 312);
+  ctx.rotate((-3 * Math.PI) / 4);
+  const blade = (side: number) => {
+    ctx.save();
+    ctx.rotate(side * 0.42);
+    ctx.beginPath();
+    ctx.moveTo(-16 * side, 14);
+    ctx.quadraticCurveTo(-84 * side, -104, -4 * side, -224);
+    ctx.quadraticCurveTo(-8 * side, -104, 18 * side, 8);
+    ctx.closePath();
+    ctx.fillStyle = '#e9eef2';
+    ctx.fill();
+    ctx.lineWidth = 10;
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+    // reflet de lune sur la lame
+    ctx.beginPath();
+    ctx.moveTo(-26 * side, -44);
+    ctx.quadraticCurveTo(-50 * side, -108, -14 * side, -176);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = CUT;
+    ctx.stroke();
+    // branche et anneau
+    ctx.beginPath();
+    ctx.moveTo(-4 * side, 6);
+    ctx.lineTo(-30 * side, 74);
+    ctx.lineWidth = 22;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(-40 * side, 106, 34, 0, Math.PI * 2);
+    ctx.lineWidth = 20;
+    ctx.stroke();
+    ctx.restore();
+  };
+  blade(1);
+  blade(-1);
+  ctx.beginPath();
+  ctx.arc(0, 0, 15, 0, Math.PI * 2);
+  ctx.fillStyle = '#c9a13b';
+  ctx.fill();
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
   ctx.restore();
   // rideaux sur les côtés, lambrequin en haut
   for (const left of [true, false]) {

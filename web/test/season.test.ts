@@ -33,8 +33,8 @@ describe('pass de saison', () => {
     for (const r of [...FREE_TRACK, ...PREMIUM_TRACK]) expect(r.amount).toBeGreaterThan(0);
   });
 
-  it('saisons de 6 semaines à partir du 2 novembre 2026', () => {
-    const s1 = seasonAt(Date.UTC(2026, 10, 4, 12) / 1000);
+  it('saisons de 6 semaines à partir du 30 novembre 2026', () => {
+    const s1 = seasonAt(Date.UTC(2026, 11, 2, 12) / 1000);
     expect(s1.season).toBe(1);
     expect(passProductId(s1.season)).toBe('ombrelune.pass.season1');
     expect((s1.end - s1.start) / day).toBe(42);
